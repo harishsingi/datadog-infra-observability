@@ -1,0 +1,1 @@
+[{"level":"INFO","message":"batch completed","service":"etl-worker","ts":1767225600},{"level":"ERROR","message":"task attempt failed, will retry","service":"etl-worker","ts":1767225660},{"level":"INFO","message":"dag run scheduled","service":"scheduler","ts":1767225720}]

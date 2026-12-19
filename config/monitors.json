@@ -1,0 +1,118 @@
+{
+  "dashboard": {
+    "title": "Data Platform Infrastructure",
+    "widgets": [
+      {
+        "metric": "pod_cpu_percent",
+        "title": "Pod CPU % (avg)",
+        "viz": "timeseries"
+      },
+      {
+        "metric": "pod_memory_percent",
+        "title": "Pod memory % (max)",
+        "viz": "timeseries"
+      },
+      {
+        "metric": "pod_restarts_total",
+        "title": "Pod restarts",
+        "viz": "query_value"
+      },
+      {
+        "metric": "etl_job_duration_seconds",
+        "title": "ETL job duration s (avg)",
+        "viz": "timeseries"
+      },
+      {
+        "metric": "etl_job_failures_total",
+        "title": "ETL failures",
+        "viz": "query_value"
+      },
+      {
+        "metric": "dag_task_failures_total",
+        "title": "DAG task failures",
+        "viz": "query_value"
+      }
+    ]
+  },
+  "log_error_rate": {
+    "alert_above_percent": 15.0,
+    "warn_above_percent": 5.0
+  },
+  "monitors": [
+    {
+      "aggregation": "avg",
+      "alert_above": 90.0,
+      "metric": "pod_cpu_percent",
+      "name": "pod_cpu_high",
+      "notify": [
+        "platform-oncall"
+      ],
+      "severity": "high",
+      "warn_above": 75.0,
+      "scope": "per_host"
+    },
+    {
+      "aggregation": "max",
+      "alert_above": 92.0,
+      "metric": "pod_memory_percent",
+      "name": "pod_memory_high",
+      "notify": [
+        "platform-oncall"
+      ],
+      "severity": "high",
+      "warn_above": 80.0,
+      "scope": "per_host"
+    },
+    {
+      "aggregation": "sum",
+      "alert_above": 5.0,
+      "metric": "pod_restarts_total",
+      "name": "pod_restarts",
+      "notify": [
+        "platform-oncall"
+      ],
+      "severity": "medium",
+      "warn_above": 2.0,
+      "scope": "per_host"
+    },
+    {
+      "aggregation": "avg",
+      "alert_above": 2400.0,
+      "metric": "etl_job_duration_seconds",
+      "name": "etl_duration_slow",
+      "notify": [
+        "data-oncall"
+      ],
+      "severity": "medium",
+      "warn_above": 1500.0
+    },
+    {
+      "aggregation": "sum",
+      "alert_above": 3.0,
+      "metric": "etl_job_failures_total",
+      "name": "etl_failures",
+      "notify": [
+        "data-oncall"
+      ],
+      "severity": "high",
+      "warn_above": 1.0
+    },
+    {
+      "aggregation": "sum",
+      "alert_above": 4.0,
+      "metric": "dag_task_failures_total",
+      "name": "dag_task_failures",
+      "notify": [
+        "data-oncall"
+      ],
+      "severity": "high",
+      "warn_above": 1.0
+    }
+  ],
+  "quarantine_rate_gate": 0.25,
+  "slo": {
+    "name": "pipeline_success_slo",
+    "target_percent": 99.0,
+    "window": "synthetic_run"
+  }
+}
